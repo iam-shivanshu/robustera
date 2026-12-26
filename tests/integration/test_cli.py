@@ -151,6 +151,28 @@ def test_misc_commands():
     assert runner.invoke(app, ["run"]).exit_code == 2  # usage error
 
 
+def test_operators_format_json():
+    r = runner.invoke(app, ["operators", "--format", "json"])
+    assert r.exit_code == 0, r.output
+    rows = json.loads(r.stdout)
+    assert isinstance(rows, list) and rows
+    for row in rows:
+        assert {"name", "modality", "parameters", "description"} <= row.keys()
+        for param in row["parameters"]:
+            assert {"name", "low", "high"} <= param.keys()
+    by_name = {row["name"]: row for row in rows}
+    assert "mcar" in by_name
+    assert by_name["mcar"]["modality"]
+    assert by_name["mcar"]["description"]
+    assert by_name["mcar"]["parameters"]
+
+
+def test_operators_format_text():
+    r = runner.invoke(app, ["operators", "--format", "text"])
+    assert r.exit_code == 0, r.output
+    assert "mcar" in r.stdout
+
+
 def test_replay_mismatch_exit_1(tmp_path):
     cfg = write(tmp_path)
     assert runner.invoke(app, ["run", str(cfg), "-q"]).exit_code == 0
