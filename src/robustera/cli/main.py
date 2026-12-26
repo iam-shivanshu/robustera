@@ -537,8 +537,8 @@ def operators(fmt: str = typer.Option("auto", "--format", "-f", help=FORMAT_HELP
                                         "choices": list(p.choices) if p.choices else None,
                                     }
                                     for p in specs
-                            ]
-                        ),
+                                ]
+                            ),
                             "description": doc,
                         }
                         for name, cls, doc, specs, _params in rows
@@ -546,7 +546,7 @@ def operators(fmt: str = typer.Option("auto", "--format", "-f", help=FORMAT_HELP
                     indent=2,
                 )
             )
-            else:
+        else:
             for name, cls, doc, _specs, params in rows:
                 typer.echo(f"{name:<18} [{cls.modality}/{cls.label_policy}] {params}\n    {doc}")
         return EXIT_PASS
