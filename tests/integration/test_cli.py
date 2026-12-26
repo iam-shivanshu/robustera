@@ -174,6 +174,13 @@ def test_operators_format_json():
     assert json.loads(runner.invoke(app, ["operators"]).stdout)
 
 
+def test_operators_format_short_alias():
+    r = runner.invoke(app, ["operators", "-f", "json"])
+    assert r.exit_code == 0, r.output
+    rows = json.loads(r.stdout)
+    assert "mcar" in {row["name"] for row in rows}
+
+
 def test_operators_format_text():
     r = runner.invoke(app, ["operators", "--format", "text"])
     assert r.exit_code == 0, r.output
