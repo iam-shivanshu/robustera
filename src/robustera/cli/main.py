@@ -493,7 +493,7 @@ def open_report(
 
 
 @app.command(rich_help_panel="More")
-def operators(fmt: str = typer.Option("auto", "--format", help=FORMAT_HELP)) -> None:
+def operators(fmt: str = typer.Option("auto", "--format", "-f", help=FORMAT_HELP)) -> None:
     """List registered scenario operators and their parameters."""
     from robustera.cli.render import resolve_format
     from robustera.scenarios import OPERATORS, make_operator
